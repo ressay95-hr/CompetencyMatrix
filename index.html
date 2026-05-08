@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-ESRAA Competency Matrix - Employee Development & Career Advancement Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom, #fef3c7, #ffffff);
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1rem;
+        }
+
+        .logo {
+            height: 80px;
+            width: auto;
+            flex-shrink: 0;
+        }
+
+        .header-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-text p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #78350f, #92400e, #54210e);
+            color: white;
+            padding: 5rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: #ffffff;
+            color: #78350f;
+        }
+
+        .btn-primary:hover {
+            background-color: #fef3c7;
+        }
+
+        .btn-filter {
+            background-color: #ffffff;
+            color: #6b7280;
+            border: 1px solid #e5e7eb;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            border-radius: 0.375rem;
+        }
+
+        .btn-filter.active {
+            background-color: #92400e;
+            color: #ffffff;
+            border-color: #92400e;
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 2rem 1rem;
+        }
+
+        .search-filter-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            width: 100%;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #92400e;
+            box-shadow: 0 0 0 3px rgba(146, 64, 14, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 768px) {
+            .search-filter-content {
+                flex-direction: row;
+                align-items: center;
+            }
+            .search-box {
+                flex: 1;
+            }
+        }
+
+        /* Sections */
+        .section {
+            padding: 3rem 1rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #92400e;
+        }
+
+        .section-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #92400e;
+            color: #ffffff;
+            border-radius: 50%;
+            font-weight: 700;
+        }
+
+        .section-description {
+            color: #6b7280;
+            margin-bottom: 2rem;
+            max-width: 42rem;
+        }
+
+        /* Level Cards */
+        .level-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .level-card {
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid;
+        }
+
+        .level-card-1 {
+            background-color: #fef3c7;
+            border-color: #fcd34d;
+        }
+
+        .level-card-2 {
+            background-color: #fed7aa;
+            border-color: #fdba74;
+        }
+
+        .level-card-3 {
+            background-color: #fecaca;
+            border-color: #fca5a5;
+        }
+
+        .level-card-4 {
+            background-color: #7c2d12;
+            border-color: #5a1f0a;
+        }
+
+        .level-card h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .level-card-1 h4 { color: #92400e; }
+        .level-card-2 h4 { color: #92400e; }
+        .level-card-3 h4 { color: #7c2d12; }
+        .level-card-4 h4 { color: #ffffff; }
+
+        .level-card p {
+            font-size: 0.875rem;
+        }
+
+        .level-card-1 p { color: #b45309; }
+        .level-card-2 p { color: #92400e; }
+        .level-card-3 p { color: #7c2d12; }
+        .level-card-4 p { color: #fed7aa; }
+
+        .level-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Competency Grid */
+        .competency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .competency-card {
+            background-color: #ffffff;
+            border: 2px solid;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .competency-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: scale(1.02);
+        }
+
+        .competency-card.core {
+            border-color: #fecaca;
+            background-color: #fef2f2;
+        }
+
+        .competency-card.common {
+            border-color: #fcd34d;
+            background-color: #fffbeb;
+        }
+
+        .competency-card.technical {
+            border-color: #d1d5db;
+            background-color: #f9fafb;
+        }
+
+        .competency-header {
+            padding: 1.5rem;
+            background-color: #fafafa;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .competency-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .competency-definition {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.75rem;
+        }
+
+        .competency-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .competency-card.core .competency-badge {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .competency-card.common .competency-badge {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .competency-card.technical .competency-badge {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+
+        .expand-icon {
+            font-size: 1.5rem;
+            color: #92400e;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .expand-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .competency-content {
+            padding: 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .competency-content.expanded {
+            max-height: 1000px;
+        }
+
+        .level-indicators {
+            margin-bottom: 1.5rem;
+        }
+
+        .level-indicators:last-child {
+            margin-bottom: 0;
+        }
+
+        .level-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: #92400e;
+            font-size: 0.875rem;
+        }
+
+        .level-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            background: linear-gradient(135deg, #dc2626, #ea580c);
+            color: #ffffff;
+            border-radius: 50%;
+            font-size: 0.875rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .indicators-list {
+            list-style: none;
+            margin-left: 2.5rem;
+        }
+
+        .indicators-list li {
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+            color: #6b7280;
+            position: relative;
+        }
+
+        .indicators-list li::before {
+            content: '•';
+            position: absolute;
+            left: -1rem;
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        /* Level Visualization */
+        .level-visualization {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .level-button {
+            width: 100%;
+            max-width: 42rem;
+            text-align: left;
+            padding: 1.5rem;
+            border: 2px solid;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .level-button-1 {
+            background-color: #fef3c7;
+            border-color: #fcd34d;
+        }
+
+        .level-button-2 {
+            background-color: #fed7aa;
+            border-color: #fdba74;
+        }
+
+        .level-button-3 {
+            background-color: #fecaca;
+            border-color: #fca5a5;
+        }
+
+        .level-button-4 {
+            background-color: #7c2d12;
+            border-color: #5a1f0a;
+        }
+
+        .level-button:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: scale(1.05);
+        }
+
+        .level-button.selected {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: scale(1.08);
+        }
+
+        .level-circle {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.125rem;
+            flex-shrink: 0;
+        }
+
+        .level-button-1 .level-circle { background-color: #d97706; }
+        .level-button-2 .level-circle { background-color: #dc2626; }
+        .level-button-3 .level-circle { background-color: #b91c1c; }
+        .level-button-4 .level-circle { background-color: #7f1d1d; }
+
+        .level-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .level-button-1 .level-info h3 { color: #92400e; }
+        .level-button-2 .level-info h3 { color: #92400e; }
+        .level-button-3 .level-info h3 { color: #7c2d12; }
+        .level-button-4 .level-info h3 { color: #ffffff; }
+
+        .level-roles {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        .level-button-1 .level-roles { color: #b45309; }
+        .level-button-2 .level-roles { color: #92400e; }
+        .level-button-3 .level-roles { color: #7c2d12; }
+        .level-button-4 .level-roles { color: #fed7aa; }
+
+        .selected-badge {
+            display: inline-block;
+            background-color: #16a34a;
+            color: #ffffff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .level-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .level-arrow-line {
+            width: 4px;
+            height: 2rem;
+            background: linear-gradient(to bottom, #f87171, #fca5a5);
+        }
+
+        .level-arrow-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #f87171;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            border: 1px dashed #e5e7eb;
+        }
+
+        .empty-state p {
+            color: #6b7280;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(to right, #92400e, #7c2d12);
+            color: #ffffff;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.125rem;
+            color: #fed7aa;
+            margin-bottom: 2rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-light {
+            background-color: #ffffff;
+            color: #92400e;
+        }
+
+        .btn-light:hover {
+            background-color: #fef3c7;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .competency-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .level-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <svg class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#8B3A3A" d="M100 20L150 80L100 120L50 80Z"/>
+                    <rect fill="#6B6B6B" x="30" y="90" width="40" height="8" transform="skewX(-20)"/>
+                    <rect fill="#6B6B6B" x="35" y="105" width="50" height="8" transform="skewX(-20)"/>
+                    <rect fill="#6B6B6B" x="40" y="120" width="60" height="8" transform="skewX(-20)"/>
+                </svg>
+                <div class="header-text">
+                    <h1>Competency Matrix</h1>
+                    <p>AL-ESRAA Pharmaceuticals - Employee Development & Career Advancement Guide</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Your Path to Excellence</h2>
+                <p>Discover the competencies that define success at every level of our organization. This matrix outlines the skills, behaviors, and expertise required to advance your career and achieve your professional goals.</p>
+                <button class="btn btn-primary" onclick="document.getElementById('core-section').scrollIntoView({ behavior: 'smooth' })">Explore the Matrix</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter -->
+    <section class="search-filter">
+        <div class="container">
+            <div class="search-filter-content">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search competencies..." onkeyup="filterCompetencies()">
+                </div>
+                <div class="filter-buttons">
+                    <button class="btn btn-filter active" onclick="setFilter('all')">All</button>
+                    <button class="btn btn-filter" onclick="setFilter('core')">Core</button>
+                    <button class="btn btn-filter" onclick="setFilter('common')">Common</button>
+                    <button class="btn btn-filter" onclick="setFilter('technical')">Technical</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Competencies Section -->
+    <section id="core-section" class="section" style="background-color: #ffffff;">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-badge">1</span>
+                Core Competencies (All Employees)
+            </h2>
+            <p class="section-description">These fundamental competencies apply to all employees across all levels and are essential for success in any role at AL-ESRAA.</p>
+            
+            <!-- Level Definitions -->
+            <div class="level-cards">
+                <div class="level-card level-card-1">
+                    <h4>Level 1</h4>
+                    <p>Entry Level</p>
+                </div>
+                <div class="level-card level-card-2">
+                    <h4>Level 2</h4>
+                    <p>Supervisory Level</p>
+                </div>
+                <div class="level-card level-card-3">
+                    <h4>Level 3</h4>
+                    <p>Middle Management</p>
+                </div>
+                <div class="level-card level-card-4">
+                    <h4>Level 4</h4>
+                    <p>Top Management</p>
+                </div>
+            </div>
+
+            <div class="competency-grid" id="core-competencies"></div>
+        </div>
+    </section>
+
+    <!-- Common Competencies Section -->
+    <section id="common-section" class="section" style="background-color: #f9fafb;">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-badge">2</span>
+                Common Competencies by Level
+            </h2>
+            <p class="section-description">Each career level requires specific common competencies. Select your level to see the competencies required for advancement.</p>
+            
+            <div class="level-visualization" id="level-visualization"></div>
+
+            <div id="common-competencies-container"></div>
+        </div>
+    </section>
+
+    <!-- Technical Competencies Section -->
+    <section id="technical-section" class="section" style="background-color: #ffffff;">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-badge">3</span>
+                Technical-Functional Competencies by Department
+            </h2>
+            <p class="section-description">These specialized competencies are tailored to specific departments and job families. Each department has unique technical requirements for career progression.</p>
+
+            <div id="technical-competencies"></div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Advance Your Career?</h2>
+            <p>Use this competency matrix as a guide to develop your skills and prepare for the next level. Discuss your development plan with your manager to create a personalized growth strategy.</p>
+            <button class="btn btn-light">Learn More About the Framework</button>
+        </div>
+    </section>
+
+    <script>
+        // Complete Competency Data
+        const competencyData = {
+            "levels": [
+                { "id": 1, "name": "Entry Level", "roles": "Workers, Drivers, Technicians, Assistant Technicians, Specialists" },
+                { "id": 2, "name": "Supervisory Level", "roles": "Supervisors, Supervisor Technicians, Leads" },
+                { "id": 3, "name": "Middle Management", "roles": "Head of Departments, Shift Leaders, Section Heads" },
+                { "id": 4, "name": "Top Management", "roles": "Deputies, Department Managers, Directors" }
+            ],
+            "core_competencies": [
+                {
+                    "name": "Communication & Influence",
+                    "definition": "Interacting with others openly and effectively demonstrating accuracy, transparency, and clarity.",
+                    "levels": {
+                        "1": ["Can express own perspective clearly and concisely", "Listens to others and uses relevant questions to gather information", "Explains and justifies point of view objectively", "Body language is appropriate and consistent with non-verbal messages"],
+                        "2": ["Focuses on the issues and conveys the meaning concisely and effectively", "Is accessible and gives others time to fully express their thoughts", "Actively seeks to influence others before a decision is made", "Prevents arguments and ensures focus is maintained throughout discussions"],
+                        "3": ["Uses simple language to effectively convey complex issues", "Balances speaking with listening; encourages involvement of others", "Utilizes chains of indirect influence and designs tactics to promote ideas", "Responds positively and professionally to questions and challenges"],
+                        "4": ["Role models effective and persuasive communication strategies", "Drives good cross departmental communication", "Uses in-depth understanding of the person or organization to influence", "Uses in-depth understanding of group dynamics to achieve objectives"]
+                    }
+                },
+                {
+                    "name": "Collaboration & Teamwork",
+                    "definition": "Communicating within and across groups to create alignment and share information.",
+                    "levels": {
+                        "1": ["Demonstrates respect for others and works productively with a broad range of individuals", "Acts to promote the team, organization and its goals", "Shares information and own expertise with others", "Values and acknowledges the input and know-how of other team members"],
+                        "2": ["Communicates a clear vision of team goals and objectives", "Creates an environment in which team members share both risks and rewards", "Focuses the team's efforts on both the process and desired outcome", "Acknowledges diverse views and works towards consensus-based solutions"],
+                        "3": ["Facilitates formation of cross-functional and cross-departmental teams", "Demonstrates personal commitment to the maintenance of relationships", "Encourages collaboration by constructing clear team objectives", "Removes barriers and fosters collaboration across teams"],
+                        "4": ["Develops and fosters opportunities to enhance outcomes through partnerships and alliances", "Encourages and negotiates sharing of information and skills across organization", "Develops processes that give credit and recognition to teams", "Drives a culture in which people are treated fairly and equitably"]
+                    }
+                }
+            ],
+            "common_competencies": {
+                "1": [
+                    {"name": "Adaptability", "definition": "Adjusting own behaviours to work efficiently and effectively in light of new information, changing situations and/or different environments.", "indicators": ["Seeks guidance in adapting behaviour to the needs of a new or different situation", "Works actively in different work conditions, places, time and circumstances", "Adheres to all Al Esraa's rules, systems, procedures and framework religiously, even if against one's personal interest"]},
+                    {"name": "Punctuality & Accountability", "definition": "Understands and outwardly expresses responsibility for timeliness, commitment to task, adherence to performance standards, and conformity with the rules and policies of an organization.", "indicators": ["Follows rules and expectations for work attendance and performance as defined, written, and implemented by Al Esraa", "Provides advance notice of intended absence and/or Tardiness", "Perseveres through various working conditions to complete tasks"]},
+                    {"name": "Health & Safety Awareness", "definition": "The extent of one's knowledge, understanding, adherence to and implementation of health and safety laws, regulations, and other occupational standards for the purpose of establishing, promoting, and maintaining a safe work environment for oneself and others.", "indicators": ["Carefully organizes the personal workspace/assigned work environment to minimize the likelihood of an accident or other unsafe incidents", "Consistently adheres to detailed procedural instructions to carry out work activities safely"]},
+                    {"name": "Taking Initiative & Drive for Results", "definition": "Taking action, proactively doing things. The time frame of this scale moves from addressing current opportunities or problems to being proactive.", "indicators": ["Is energetic and applies self to the task at hand", "Demonstrates a 'can do' attitude to the delivery of KPI's", "Accepts ambitious targets and invests energy to deliver these", "Is committed to deadlines and timelines", "Persists and adopts different approaches if initial attempts are not successful"]}
+                ],
+                "2": [
+                    {"name": "Taking Initiative & Drive for Results", "definition": "Displays responsiveness and determination to complete the task to quality expectations, within the allocated timeframe and constantly tries to improve own and/or the team's performance.", "indicators": ["Displays responsiveness and determination to complete the task to quality expectations, within the allocated timeframe", "Constantly tries to improve own and/or the team's performance", "Acts quickly and decisively in a time-sensitive situation", "Monitors and measures key performance indicators, takes remedial action where required", "Identifies future problems, communicates these and takes proactive steps to moderate or eliminate them", "Shows willingness to work overtime in order to meet set deadlines"]},
+                    {"name": "Continuous Learning", "definition": "Identifying and addressing individual strengths and weaknesses, developmental needs and changing circumstances to enhance personal performance.", "indicators": ["Continually self-assesses and seeks feedback from others to identify strengths and weaknesses and ways of improving", "Consistently relies on himself in implementing self-development plans and actions", "Pursues learning opportunities and on-going development", "Takes advantage of learning opportunities (e.g., courses, observation of others, assignments, etc.)", "Integrates new learning into work methods"]},
+                    {"name": "Punctuality & Accountability", "definition": "Understands and outwardly expresses responsibility for timeliness, commitment to task, adherence to performance standards, and conformity with the rules and policies of an organization.", "indicators": ["Follows set procedures and rules", "Takes appropriate measures to address group/team shortcomings", "Shows willingness to work overtime in order to meet set deadlines"]},
+                    {"name": "Health & Safety Awareness", "definition": "The extent of one's knowledge, understanding, adherence to and implementation of health and safety laws, regulations, and other occupational standards for the purpose of establishing, promoting, and maintaining a safe work environment for oneself and others.", "indicators": ["Carefully organizes the personal workspace/assigned work environment to minimize the likelihood of an accident or other unsafe incidents", "Consistently adheres to detailed procedural instructions to carry out work activities safely"]}
+                ],
+                "3": [
+                    {"name": "Coaching & Leading Others", "definition": "Encouraging performance and coaching others, in order to fulfil the current and future skill requirements of both individuals within the profession and the organization. Providing inspiration, motivational support, clarity and direction; through a compelling vision of the future.", "indicators": ["Identifies or suggests activities that could help others develop new technical skills", "Coaches others by providing feedback relative to learning new competencies", "Reassures and/or expresses positive expectations for future performance when giving corrective feedback and/or after a setback", "Generates excitement, enthusiasm and commitment in people", "Leads by example; and aligns own behaviour with Al Esraa's vision and values. Is seen by others as a role model and credible leader"]},
+                    {"name": "Supervision", "definition": "Supervising, giving feedback and coaching others; evaluating people and performance; disciplining and counselling, and building positive relationships.", "indicators": ["Provides on-going feedback and performance reviews on time", "Supports the development of subordinates by providing ways and tools to improve their skills and competencies", "Addresses team performance problems and issues promptly; lets people know what is expected of them", "Recognizes and encourages behaviours that contribute to teamwork"]},
+                    {"name": "Initiation", "definition": "The extent to which one independently anticipates and identifies problems, obstacles and opportunities and takes action to address impediments and capitalize on opportunities to achieve performance targets.", "indicators": ["Thinks ahead and effectively prepares and organizes resources and activities", "Makes sure things aren't left to chance; ensures sufficient follow-up to check on progress, uncover potential problems and identify areas where support/assistance might be needed", "Anticipates and prepares for problems that may interfere with work or attainment of results"]},
+                    {"name": "Problem Solving & Decision Making", "definition": "Making effective and informed decisions; and solving problems involving varied levels of complexity, ambiguity and risk.", "indicators": ["Is able to consider information from multiple perspectives", "Has the confidence to take decisions and be accountable for mistakes", "Takes time to consider the short and long term outcomes and actions to ensure all risks are calculated", "Collaborates with the team to make sound decisions by gathering input and feedback from others"]}
+                ],
+                "4": [
+                    {"name": "Results Orientation", "definition": "Focusing personal efforts on achieving results consistent with the organization's objectives.", "indicators": ["Guides staff to achieve smart objectives and performance standards", "Evaluates others based on set and communicated KPIs", "Focuses on agreed targets and pushes for improved results in area of responsibility", "Takes on new roles and responsibilities when faced with unexpected changes to achieve planned objectives"]},
+                    {"name": "Problem Solving & Decision Making", "definition": "Making effective and informed decisions; and solving problems involving varied levels of complexity, ambiguity and risk.", "indicators": ["Uses several analytical techniques to assess complex problems and solutions", "Creates new concepts that are not obvious to others and not learned from previous experience", "Explains problems and decisions to others to enable them to fully understand and learn", "Uses original and innovative thinking to find new and long-term solutions"]},
+                    {"name": "Visioning & Strategic Thinking", "definition": "Linking long-range visions and concepts to daily work, ranging from a simple understanding to a sophisticated awareness of the impact of the world on strategies and on choices.", "indicators": ["Foresees obstacles and opportunities for Al Esraa (with a long-term horizon) and acts accordingly", "Defines issues, generates opinions and selects solutions that are aligned with Al Esraa strategy and vision", "Scans, seeks out, assesses and reports on information potential for future directions", "Provides direction and communicates the vision and goals to encourage alignment with Al Esraa strategy", "Energetically and persistently promotes strategic objectives with direct reports"]},
+                    {"name": "Conflict Management", "definition": "Preventing, managing and/or resolving conflicts.", "indicators": ["Provides consultation to or obtains consultation/mediation for those who are in conflict situation, share few common interests and/or having a significant disagreement", "Introduces innovative strategies for effectively dealing with conflict (e.g., mediation, collaborative and 'mutual gains' strategies)"]}
+                ]
+            },
+            "technical_competencies": {
+                "Production": [
+                    {"name": "Technical Credibility", "levels": {"1": ["Appropriately applies procedures, requirements, regulations, and policies to related service delivery or regulatory activities"], "2": ["Acquires and applies knowledge and new skills as necessary to keep current in field", "Carries out tight experiences and skills and monitors the performance to ensure instructions and regulations are applied"], "3": ["Works within available guidelines or approaches as provided by a supervisor", "Understands when provided guidelines are not appropriate to a specific assignment or scenario and is able to consider alternatives", "Applies what was learned at universities/seminars/trainings on the job"], "4": ["Demonstrates high level of technical abilities and reinforces others to do the job according to performance standards", "Leads and trains personnel to be excellent in technical expertise"]}},
+                    {"name": "Managing Operation Process", "levels": {"1": ["Follows Instructions of Specialist and Technician", "Follows SOPs", "Follows GMP"], "2": ["Ability to operate machine independently under cGMP", "Knows machine input", "Knows machine output", "Observes machine", "Ability to fully operate and manage", "Ability to detect Problems", "Ability to communicate with maintenance line and report problem", "Follow up with maintenance"], "3": ["Ability to detect Problems", "Ability to communicate and follow up with maintenance department and report problems", "Monitor the performance of Technicians & workers under cGMP", "Report Misbehaviors", "Ability to enhance machine operation and technician/workers performance", "Do machine work schedules", "Do machine downtime analysis", "Do machine OEE", "Implement operation plan", "Change employee schedule on machine"], "4": ["Enhance staff performance under cGMP", "Ability to enhance machine operation technician/workers performance", "Consolidate and review machine performance reports", "Do Line work schedules", "Supervise and monitor and review GMP and Full OEE on all Machines", "Supervise and monitor and review Full Downtime analysis on all machines", "Do Corrective and preventive precautions and actions", "Give orders to specialists and supervisors"]}}
+                ],
+                "Engineering": [
+                    {"name": "Technical Credibility", "levels": {"1": ["Applies basic procedures and regulations", "Understands engineering fundamentals", "Follows safety protocols"], "2": ["Acquires and applies advanced technical knowledge", "Solves technical problems independently", "Contributes to technical projects"], "3": ["Develops innovative engineering solutions", "Leads technical design initiatives", "Mentors junior engineers"], "4": ["Drives engineering excellence", "Sets technical standards and specifications", "Leads strategic engineering initiatives"]}},
+                    {"name": "Maintenance & Repair", "levels": {"1": ["Follows instructions and SOPs", "Performs basic maintenance tasks", "Reports equipment issues"], "2": ["Inspects machines and detects problems", "Performs preventive maintenance", "Repairs equipment effectively"], "3": ["Develops maintenance strategies", "Optimizes equipment performance", "Trains others on maintenance procedures"], "4": ["Leads maintenance excellence programs", "Implements predictive maintenance systems", "Manages equipment lifecycle"]}}
+                ],
+                "Supply Chain": [
+                    {"name": "Purchasing Techniques & Methods", "levels": {"1": ["Applies basic knowledge of procurement laws and regulations", "Understands purchasing processes", "Follows procurement procedures"], "2": ["Executes purchasing transactions efficiently", "Negotiates with suppliers", "Manages purchase orders"], "3": ["Develops procurement strategies", "Optimizes supplier relationships", "Implements cost-saving initiatives"], "4": ["Leads strategic procurement initiatives", "Develops supplier partnerships", "Drives procurement excellence"]}},
+                    {"name": "Supplier Evaluation & Selection", "levels": {"1": ["Provides tactical support in supplier evaluation", "Understands importance of supplier quality", "Assists with supplier documentation"], "2": ["Evaluates supplier performance metrics", "Participates in supplier selection", "Maintains supplier relationships"], "3": ["Develops supplier evaluation criteria", "Leads supplier selection processes", "Manages supplier performance"], "4": ["Develops strategic supplier partnerships", "Leads supplier development programs", "Drives supply chain excellence"]}}
+                ],
+                "R&D": [
+                    {"name": "Research & Innovation", "levels": {"1": ["Follows established research protocols and procedures", "Assists with research projects", "Documents findings accurately"], "2": ["Conducts independent research within guidelines", "Develops research methodologies", "Contributes to innovation initiatives"], "3": ["Leads research projects", "Develops innovative solutions", "Mentors research teams"], "4": ["Drives research strategy", "Leads innovation programs", "Establishes research excellence standards"]}}
+                ],
+                "Quality Control": [
+                    {"name": "Quality Assurance Standards", "levels": {"1": ["Follows QC procedures", "Performs basic quality checks", "Reports quality issues"], "2": ["Conducts quality inspections", "Identifies quality deviations", "Documents quality data"], "3": ["Develops quality standards", "Implements quality improvement initiatives", "Trains others on quality procedures"], "4": ["Leads quality excellence programs", "Sets quality standards", "Drives continuous quality improvement"]}}
+                ],
+                "Quality Assurance": [
+                    {"name": "Testing & Analysis", "levels": {"1": ["Performs routine tests according to protocols", "Records test results", "Follows testing procedures"], "2": ["Conducts various testing methods", "Analyzes test data", "Identifies testing issues"], "3": ["Develops testing strategies", "Leads testing initiatives", "Trains others on testing methods"], "4": ["Establishes testing standards", "Drives testing excellence", "Leads quality assurance programs"]}},
+                    {"name": "Process Improvement", "levels": {"1": ["Identifies basic process inefficiencies", "Suggests improvements", "Follows improvement procedures"], "2": ["Analyzes processes for improvement opportunities", "Implements process changes", "Measures improvement results"], "3": ["Develops improvement initiatives", "Leads process optimization", "Trains others on improvements"], "4": ["Drives continuous improvement culture", "Establishes improvement standards", "Leads organizational transformation"]}}
+                ],
+                "Finance": [
+                    {"name": "Financial Analysis", "levels": {"1": ["Performs basic financial calculations", "Maintains financial records", "Follows accounting procedures"], "2": ["Conducts financial analysis", "Prepares financial reports", "Analyzes financial trends"], "3": ["Develops financial strategies", "Leads financial planning", "Trains others on financial analysis"], "4": ["Drives financial excellence", "Establishes financial standards", "Leads strategic financial initiatives"]}},
+                    {"name": "Accounting & Reporting", "levels": {"1": ["Records transactions", "Maintains ledgers", "Follows accounting standards"], "2": ["Prepares financial statements", "Reconciles accounts", "Ensures compliance"], "3": ["Develops accounting procedures", "Leads accounting operations", "Trains accounting staff"], "4": ["Establishes accounting standards", "Drives reporting excellence", "Leads financial compliance"]}}
+                ],
+                "HR": [
+                    {"name": "Talent Management", "levels": {"1": ["Assists with recruitment and onboarding processes", "Supports employee documentation", "Follows HR procedures"], "2": ["Conducts recruitment activities", "Manages onboarding", "Supports employee development"], "3": ["Develops talent strategies", "Leads recruitment initiatives", "Manages succession planning"], "4": ["Drives talent excellence", "Establishes talent standards", "Leads organizational development"]}},
+                    {"name": "Employee Relations & Development", "levels": {"1": ["Supports employee inquiries", "Maintains employee records", "Follows HR policies"], "2": ["Manages employee relations", "Supports employee development", "Handles employee concerns"], "3": ["Develops employee relations strategies", "Leads employee engagement initiatives", "Manages conflict resolution"], "4": ["Drives employee relations excellence", "Establishes HR standards", "Leads organizational culture"]}}
+                ]
+            }
+        };
+
+        let currentFilter = 'all';
+        let selectedLevel = null;
+        let expandedCards = new Set();
+
+        function init() {
+            renderCoreCompetencies();
+            renderLevelVisualization();
+            renderTechnicalCompetencies();
+        }
+
+        function renderCoreCompetencies() {
+            const container = document.getElementById('core-competencies');
+            container.innerHTML = '';
+            competencyData.core_competencies.forEach((comp, index) => {
+                const card = createCompetencyCard(comp, `core-${index}`, 'core');
+                container.appendChild(card);
+            });
+        }
+
+        function renderLevelVisualization() {
+            const container = document.getElementById('level-visualization');
+            container.innerHTML = '';
+
+            competencyData.levels.forEach((level, index) => {
+                const levelClass = `level-button-${level.id}`;
+                const isSelected = selectedLevel === level.id;
+
+                const button = document.createElement('button');
+                button.className = `level-button ${levelClass} ${isSelected ? 'selected' : ''}`;
+                button.onclick = () => toggleLevel(level.id);
+
+                const circle = document.createElement('div');
+                circle.className = 'level-circle';
+                circle.textContent = level.id;
+
+                const info = document.createElement('div');
+                info.className = 'level-info';
+                info.innerHTML = `<h3>${level.name}</h3><p class="level-roles">${level.roles}</p>`;
+
+                button.appendChild(circle);
+                button.appendChild(info);
+
+                if (isSelected) {
+                    const badge = document.createElement('div');
+                    badge.className = 'selected-badge';
+                    badge.textContent = 'Selected';
+                    button.appendChild(badge);
+                }
+
+                container.appendChild(button);
+
+                if (index < competencyData.levels.length - 1) {
+                    const arrow = document.createElement('div');
+                    arrow.className = 'level-arrow';
+                    arrow.innerHTML = '<div class="level-arrow-line"></div><div class="level-arrow-icon">↓</div><div class="level-arrow-line"></div>';
+                    container.appendChild(arrow);
+                }
+            });
+
+            renderCommonCompetencies();
+        }
+
+        function toggleLevel(levelId) {
+            selectedLevel = selectedLevel === levelId ? null : levelId;
+            renderLevelVisualization();
+            filterCompetencies();
+        }
+
+        function renderCommonCompetencies() {
+            const container = document.getElementById('common-competencies-container');
+            container.innerHTML = '';
+
+            if (!selectedLevel) {
+                container.innerHTML = '<div class="empty-state"><p>Select a level above to view common competencies.</p></div>';
+                return;
+            }
+
+            const levelName = competencyData.levels.find(l => l.id === selectedLevel)?.name || '';
+            const commonComps = competencyData.common_competencies[selectedLevel.toString()] || [];
+
+            if (commonComps.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No common competencies found for this level.</p></div>';
+                return;
+            }
+
+            const title = document.createElement('h3');
+            title.style.fontSize = '1.5rem';
+            title.style.fontWeight = '700';
+            title.style.color = '#92400e';
+            title.style.marginBottom = '1rem';
+            title.style.marginTop = '2rem';
+            title.textContent = `${levelName} - Common Competencies`;
+
+            const desc = document.createElement('p');
+            desc.style.color = '#6b7280';
+            desc.style.marginBottom = '2rem';
+            desc.textContent = `These competencies are specific to the ${levelName.toLowerCase()} and are critical for success at this career stage.`;
+
+            const grid = document.createElement('div');
+            grid.className = 'competency-grid';
+
+            commonComps.forEach((comp, index) => {
+                const card = createCommonCompetencyCard(comp, `common-${selectedLevel}-${index}`, 'common');
+                grid.appendChild(card);
+            });
+
+            container.appendChild(title);
+            container.appendChild(desc);
+            container.appendChild(grid);
+        }
+
+        function renderTechnicalCompetencies() {
+            const container = document.getElementById('technical-competencies');
+            container.innerHTML = '';
+
+            Object.entries(competencyData.technical_competencies).forEach(([dept, comps]) => {
+                const deptSection = document.createElement('div');
+                deptSection.style.marginBottom = '3rem';
+                deptSection.style.borderLeft = '4px solid #92400e';
+                deptSection.style.paddingLeft = '1.5rem';
+
+                const deptTitle = document.createElement('h3');
+                deptTitle.style.fontSize = '1.5rem';
+                deptTitle.style.fontWeight = '700';
+                deptTitle.style.color = '#92400e';
+                deptTitle.style.marginBottom = '1.5rem';
+                deptTitle.textContent = dept;
+
+                const grid = document.createElement('div');
+                grid.className = 'competency-grid';
+
+                comps.forEach((comp, index) => {
+                    const card = createTechnicalCompetencyCard(comp, dept, `tech-${dept}-${index}`, 'technical');
+                    grid.appendChild(card);
+                });
+
+                deptSection.appendChild(deptTitle);
+                deptSection.appendChild(grid);
+                container.appendChild(deptSection);
+            });
+        }
+
+        function createCompetencyCard(comp, id, type) {
+            const card = document.createElement('div');
+            card.className = `competency-card ${type}`;
+            card.setAttribute('data-type', type);
+            card.setAttribute('data-name', comp.name.toLowerCase());
+
+            let contentHTML = '';
+            if (comp.levels && typeof comp.levels === 'object') {
+                Object.entries(comp.levels).forEach(([level, indicators]) => {
+                    const indicatorArray = Array.isArray(indicators) ? indicators : [indicators];
+                    contentHTML += `
+                        <div class="level-indicators">
+                            <div class="level-header">
+                                <span class="level-badge">${level}</span>
+                                <span>Level ${level}</span>
+                            </div>
+                            <ul class="indicators-list">
+                                ${indicatorArray.map(ind => `<li>${ind}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                });
+            }
+
+            const isExpanded = expandedCards.has(id);
+            card.innerHTML = `
+                <div class="competency-header" onclick="toggleCard('${id}')">
+                    <div style="flex: 1;">
+                        <div class="competency-title">${comp.name}</div>
+                        <div class="competency-definition">${comp.definition || ''}</div>
+                        <span class="competency-badge">${type.charAt(0).toUpperCase() + type.slice(1)}</span>
+                    </div>
+                    <span class="expand-icon ${isExpanded ? 'expanded' : ''}" id="icon-${id}">▼</span>
+                </div>
+                <div class="competency-content ${isExpanded ? 'expanded' : ''}" id="content-${id}">
+                    ${contentHTML}
+                </div>
+            `;
+
+            return card;
+        }
+
+        function createCommonCompetencyCard(comp, id, type) {
+            const card = document.createElement('div');
+            card.className = `competency-card ${type}`;
+            card.setAttribute('data-type', type);
+            card.setAttribute('data-name', comp.name.toLowerCase());
+
+            const indicatorsHTML = comp.indicators ? comp.indicators.map(ind => `<li>${ind}</li>`).join('') : '';
+            const isExpanded = expandedCards.has(id);
+
+            card.innerHTML = `
+                <div class="competency-header" onclick="toggleCard('${id}')">
+                    <div style="flex: 1;">
+                        <div class="competency-title">${comp.name}</div>
+                        <div class="competency-definition">${comp.definition || ''}</div>
+                        <span class="competency-badge">${type.charAt(0).toUpperCase() + type.slice(1)}</span>
+                    </div>
+                    <span class="expand-icon ${isExpanded ? 'expanded' : ''}" id="icon-${id}">▼</span>
+                </div>
+                <div class="competency-content ${isExpanded ? 'expanded' : ''}" id="content-${id}">
+                    <ul class="indicators-list">
+                        ${indicatorsHTML}
+                    </ul>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function createTechnicalCompetencyCard(comp, dept, id, type) {
+            const card = document.createElement('div');
+            card.className = `competency-card ${type}`;
+            card.setAttribute('data-type', type);
+            card.setAttribute('data-name', comp.name.toLowerCase());
+            card.setAttribute('data-dept', dept.toLowerCase());
+
+            let contentHTML = '';
+            if (comp.levels && typeof comp.levels === 'object') {
+                Object.entries(comp.levels).forEach(([level, indicators]) => {
+                    const indicatorArray = Array.isArray(indicators) ? indicators : [indicators];
+                    contentHTML += `
+                        <div class="level-indicators">
+                            <div class="level-header">
+                                <span class="level-badge">${level}</span>
+                                <span>Level ${level}</span>
+                            </div>
+                            <ul class="indicators-list">
+                                ${indicatorArray.map(ind => `<li>${ind}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                });
+            }
+
+            const isExpanded = expandedCards.has(id);
+            card.innerHTML = `
+                <div class="competency-header" onclick="toggleCard('${id}')">
+                    <div style="flex: 1;">
+                        <div class="competency-title">${comp.name}</div>
+                        <div class="competency-definition">${comp.definition || ''}</div>
+                        <span class="competency-badge">${dept}</span>
+                    </div>
+                    <span class="expand-icon ${isExpanded ? 'expanded' : ''}" id="icon-${id}">▼</span>
+                </div>
+                <div class="competency-content ${isExpanded ? 'expanded' : ''}" id="content-${id}">
+                    ${contentHTML}
+                </div>
+            `;
+
+            return card;
+        }
+
+        function toggleCard(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+
+            if (expandedCards.has(id)) {
+                expandedCards.delete(id);
+                content.classList.remove('expanded');
+                icon.classList.remove('expanded');
+            } else {
+                expandedCards.add(id);
+                content.classList.add('expanded');
+                icon.classList.add('expanded');
+            }
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            
+            document.querySelectorAll('.btn-filter').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            filterCompetencies();
+        }
+
+        function filterCompetencies() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+
+            // Show/hide sections
+            const sections = ['core', 'common', 'technical'];
+            sections.forEach(type => {
+                const section = document.getElementById(`${type}-section`);
+                if (currentFilter === 'all' || currentFilter === type) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+
+            // Filter cards
+            document.querySelectorAll('.competency-card').forEach(card => {
+                const cardType = card.getAttribute('data-type');
+                const cardName = card.getAttribute('data-name');
+                const isTypeMatch = currentFilter === 'all' || currentFilter === cardType;
+                const isSearchMatch = !searchQuery || cardName.includes(searchQuery);
+
+                if (isTypeMatch && isSearchMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
